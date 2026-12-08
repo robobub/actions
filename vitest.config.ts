@@ -7,8 +7,9 @@ export default defineConfig({
   },
   plugins: [
     cloudflareTest({
-      wrangler: { configPath: "./wrangler.jsonc" },
+      config: true,
       miniflare: {
+        bindings: { GITHUB_TOKEN: "test-token" },
         // Vitest imports node:inspector; the Worker's compatibility date predates its stub.
         compatibilityFlags: ["nodejs_compat", "enable_nodejs_inspector_module"],
       },

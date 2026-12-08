@@ -10,6 +10,7 @@ catalogs:
     "@cloudflare/vitest-plugin": 1.10.3
     "@cloudflare/workers-types": 5.20261202.1
     "@types/semver": 7.8.0
+    cf: 1.0.0-rc.7
     oxfmt: 0.81.0
     oxlint: 1.96.0
     typescript: 7.0.2

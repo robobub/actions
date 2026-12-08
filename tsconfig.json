@@ -6,7 +6,7 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "types": [
-      "./worker-configuration.d.ts",
+      "./.cloudflare/types/index.d.ts",
       "./index.d.ts",
       // for `cloudflare:test` types
       "@cloudflare/vitest-plugin/types"
@@ -17,5 +17,6 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "skipLibCheck": true
-  }
+  },
+  "exclude": ["worker-configuration.d.ts"]
 }
