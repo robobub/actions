@@ -6,24 +6,22 @@
   "preview_urls": false,
   "observability": {
     "logs": {
-      "enabled": true
+      "enabled": true,
     },
-    "enabled": true
+    "enabled": true,
   },
   "placement": { "mode": "smart" },
   "routes": [
     {
       "pattern": "robobub.luxass.dev",
-      "custom_domain": true
+      "custom_domain": true,
     },
     {
       "pattern": "robobub.luxass.com",
-      "custom_domain": true
-    }
+      "custom_domain": true,
+    },
   ],
   "triggers": {
-    "crons": [
-      "*/1 * * * *"
-    ]
-  }
+    "crons": ["*/1 * * * *"],
+  },
 }
