@@ -1,20 +1,18 @@
-import { defineWorkersConfig } from "@cloudflare/vitest-pool-workers/config";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
 
-export default defineWorkersConfig({
+export default defineConfig({
   test: {
     name: "robobub-actions",
-    poolOptions: {
-      workers: {
-        singleWorker: true,
-        miniflare: {
-          compatibilityFlags: ["nodejs_compat"],
-          bindings: {
-          },
-        },
-        wrangler: {
-          configPath: "./wrangler.jsonc",
-        },
-      },
-    },
   },
+  plugins: [
+    cloudflareTest({
+      config: true,
+      miniflare: {
+        bindings: { GITHUB_TOKEN: "test-token" },
+        // Vitest imports node:inspector; the Worker's compatibility date predates its stub.
+        compatibilityFlags: ["nodejs_compat", "enable_nodejs_inspector_module"],
+      },
+    }),
+  ],
 });

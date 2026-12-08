@@ -1,15 +1,11 @@
-import type { Env, HonoContext } from "./types";
-import {
-  Octokit,
-} from "@octokit/core";
-
-import {
-  paginateRest,
-} from "@octokit/plugin-paginate-rest";
+import { Octokit } from "@octokit/core";
+import { paginateRest } from "@octokit/plugin-paginate-rest";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+
 import indexPage from "./assets/index.html";
 import { CRONS } from "./crons";
+import type { Env, HonoContext } from "./types";
 
 const $Octokit = Octokit.plugin(paginateRest);
 
@@ -37,30 +33,39 @@ app.onError(async (err, c) => {
   console.error(err);
   const url = new URL(c.req.url);
   if (err instanceof HTTPException) {
-    return c.json({
-      path: url.pathname,
-      status: err.status,
-      message: err.message,
-      timestamp: new Date().toISOString(),
-    }, err.status);
+    return c.json(
+      {
+        path: url.pathname,
+        status: err.status,
+        message: err.message,
+        timestamp: new Date().toISOString(),
+      },
+      err.status,
+    );
   }
 
-  return c.json({
-    path: url.pathname,
-    status: 500,
-    message: "Internal server error",
-    timestamp: new Date().toISOString(),
-  }, 500);
+  return c.json(
+    {
+      path: url.pathname,
+      status: 500,
+      message: "Internal server error",
+      timestamp: new Date().toISOString(),
+    },
+    500,
+  );
 });
 
 app.notFound(async (c) => {
   const url = new URL(c.req.url);
-  return c.json({
-    path: url.pathname,
-    status: 404,
-    message: "Not found",
-    timestamp: new Date().toISOString(),
-  }, 404);
+  return c.json(
+    {
+      path: url.pathname,
+      status: 404,
+      message: "Not found",
+      timestamp: new Date().toISOString(),
+    },
+    404,
+  );
 });
 
 export default {
@@ -74,7 +79,6 @@ export default {
 
     const cron = CRONS.get(trigger)!;
 
-    // eslint-disable-next-line no-console
     console.info(`Running cronjob ${trigger}`);
 
     const octokit = new $Octokit({
