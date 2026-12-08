@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    uses: luxass/shared-workflows/.github/workflows/reusable-ci.yaml@411fe8f8a0a53eab5153356ac5e0f174cd245eb2 # v0.17.1
+    permissions:
+      contents: read
+    with:
+      node-version: "24"
+      fmt: true
+      fmt-script: "fmt:check"
+
+  test:
+    uses: luxass/shared-workflows/.github/workflows/reusable-test.yaml@411fe8f8a0a53eab5153356ac5e0f174cd245eb2 # v0.17.1
+    permissions:
+      contents: read
+    with:
+      node-version: "24"
