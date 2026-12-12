@@ -8,7 +8,7 @@ blockExoticSubdeps: true
 catalogs:
   dev:
     "@cloudflare/vitest-plugin": 1.10.3
-    "@cloudflare/workers-types": 5.20261202.1
+    "@cloudflare/workers-types": 5.20261203.1
     "@types/semver": 7.8.0
     cf: 1.0.0-rc.7
     oxfmt: 0.81.0
